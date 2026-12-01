@@ -79,14 +79,24 @@
     const items = [...document.querySelectorAll(selector)].filter(shown);
     return items.length === 1 ? items[0] : null;
   }
+  // Chromium renders paragraph boundaries as double newlines in innerText.
+  // Read plain editor paragraphs structurally; preserve actual blank lines/spaces.
   function readEditor(el) {
-    // A single empty ProseMirror paragraph renders as a newline in Chromium.
-    // Only this proven empty structure is empty; never trim genuine drafts.
-    if (el.isContentEditable && el.textContent === '' && el.children.length === 1 &&
-        el.firstElementChild.matches('p[data-empty-paragraph="true"]') &&
-        [...el.firstElementChild.childNodes].every(n => n.nodeType === Node.ELEMENT_NODE && n.matches('br.ProseMirror-trailingBreak'))) return '';
-    return C.normalize('value' in el ? el.value : el.innerText);
+    if ('value' in el) return C.normalize(el.value);
+    const inline = node => {
+      if (node.nodeType === Node.TEXT_NODE) return node.nodeValue;
+      if (node.nodeType !== Node.ELEMENT_NODE) return '';
+      if (node.matches('br.ProseMirror-trailingBreak')) return '';
+      if (node.matches('br')) return '\n';
+      return [...node.childNodes].map(inline).join('');
+    };
+    const nodes=[...el.childNodes];
+    if(nodes.length && nodes.every(n=>n.nodeType===Node.ELEMENT_NODE && n.matches('p,div') && !n.querySelector('p,div,ul,ol,table,pre,[contenteditable="false"]'))){
+      return C.normalize(nodes.map(n=>n.childNodes.length===1&&n.firstChild.nodeType===Node.ELEMENT_NODE&&n.firstChild.matches('br')?'':inline(n)).join('\n'));
+    }
+    return C.normalize(el.innerText);
   }
+  const sameText=(actual,planned)=>C.normalize(actual).replace(/\u00a0/g,' ')===C.normalize(planned).replace(/\u00a0/g,' ');
   function snapshot() {
     const editor = resolveEditor();
     const stops = [...document.querySelectorAll('button[data-testid="stop-button"],button[aria-label="Stop streaming"],button[aria-label="停止生成"],[data-thread-composer-backdrop] button[aria-label="停止"],[data-thread-composer-backdrop] button[aria-label="Stop"]')].filter(shown);
@@ -146,12 +156,14 @@
     await sleep(350);
     if (token !== generation || phase !== 'filling') return;
     let now = snapshot(); guards(now);
-    if (userTouched || now.editor !== s.editor || readEditor(now.editor) !== planned) throw Error('输入内容与预设不一致，已暂停；不回车、不补输');
+    if(userTouched)throw Error('填入期间检测到人工编辑，已暂停；未发送');
+    if(now.editor!==s.editor)throw Error('网页更换了输入框，已暂停；未发送');
+    if(!sameText(readEditor(now.editor),planned))throw Error(`输入内容与预设不一致（预设 ${planned.length} 字符，读取 ${readEditor(now.editor).length} 字符），已暂停；不回车、不补输`);
     if (fillOnly) { resumePhase = null; change('preview', '文字核对一致：仅填入测试完成，未发送；请自行处理草稿'); return; }
     if (now.streaming || !now.ready) throw Error('核对后页面状态变化，未发送');
     // Re-query after rendering and require exactly the named send action.
     if (!now.send || now.send.disabled || now.send.getAttribute('aria-disabled') === 'true') throw Error('发送按钮不可用或不唯一，未发送');
-    if (readEditor(now.editor) !== planned) throw Error('发送前文字发生变化，未发送');
+    if (!sameText(readEditor(now.editor),planned)) throw Error('发送前文字发生变化，未发送');
     expected = planned; countAtSend = { users: now.users, assistants: now.assistants, userIds: new Set(now.userIds), lastAssistantId: now.lastAssistantId };
     acknowledgedUser = null;
     sendAt = Date.now(); confirmedBusy = false; due = 0;
@@ -175,7 +187,7 @@
       if (phase === 'await-start') {
         const newUsers = s.userIds.filter(id => !countAtSend.userIds.has(id));
         const userConfirmed = newUsers.length === 1 && newUsers[0] === s.lastUserId;
-        if (userConfirmed && C.normalize(s.lastUser.innerText) !== expected) throw Error('页面新增的用户消息与本轮预设不一致，已暂停');
+        if (userConfirmed && !sameText(s.lastUser.innerText,expected)) throw Error('页面新增的用户消息与本轮预设不一致，已暂停');
         if (newUsers.length > 1) throw Error('出现额外用户消息，已暂停，避免轮次错位');
         if (userConfirmed && (s.streaming || (s.lastAssistantId !== countAtSend.lastAssistantId && s.ready))) {
           acknowledgedUser = s.lastUserId;

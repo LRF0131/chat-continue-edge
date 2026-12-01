@@ -54,7 +54,7 @@
     #today{font-size:12px;letter-spacing:0}.dock{width:270px}.range{flex-wrap:wrap}.range #reset-today{margin-left:auto;padding:5px 7px}
   </style>
   <section class="panel" id="panel" hidden aria-label="自动续聊设置">
-    <header><h3>自动续聊 <small>1.2.2</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
+    <header><h3>自动续聊 <small>1.2.3</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
     <div id="message"></div>
     <label for="theme">浮窗主题</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
     <label for="text">每次发送的文字</label><textarea id="text" maxlength="100000">继续</textarea>
