@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自动续聊</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><h1>自动续聊</h1><span>ChatGPT · 当前标签页</span></header>
+<p class="hint">1.2.2 · 点击网页小胶囊的 ▶ 开始；点今日累计查看历史，点容量圆环设置参考上限。默认发送“继续”，结束后等3秒，共5次。</p>
+<section class="status" aria-live="polite"><strong id="phase">连接中…</strong><div id="reason"></div><div id="progress"></div><small id="observed"></small></section>
+<div id="error" role="alert"></div>
+<label for="text">默认输入内容 <small id="count"></small></label>
+<textarea id="text" rows="6" maxlength="100000" spellcheck="false">继续</textarea>
+<div class="grid"><label>默认等待 / 秒<input id="delay" type="number" min="1" max="3600" value="3"></label><label>总轮数 / 0 为不限<input id="limit" type="number" min="0" max="10000" value="5"></label></div>
+<details><summary>高级设置：每轮不同文字 / 排查问题</summary>
+<button id="pick" type="button">手动定位输入框</button>
+<div class="row"><h2>指定轮次的文字</h2><button id="add" type="button">＋ 添加一轮</button></div>
+<div id="rules"></div>
+<p class="hint">未单独设置的轮次使用默认文字；输入不一致立即暂停。</p></details>
+<div class="actions"><button id="save">保存配置</button><button id="preview">仅填入测试</button><button id="start" class="primary">开始循环</button><button id="pause">暂停</button><button id="resume">恢复</button><button id="stop" class="danger">停止</button></div>
+<p class="hint">“开始”从第1轮计数；“恢复”保留进度。仅填入测试不会发送。配置只保存在此浏览器本机。</p>
+<details><summary>本标签页运行记录</summary><pre id="log"></pre></details>
+<script src="core.js"></script><script src="popup.js"></script>
+</body></html>
