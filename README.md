@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.3.0-87ceb0)
+![Version](https://img.shields.io/badge/version-1.4.0-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 
@@ -17,6 +17,16 @@
 一个轻量的 ChatGPT 网页扩展。你设好文字、等待时间和次数，它在识别到回复结束后继续发送；小浮窗同时展示本轮进度和本地文本用量估算。
 
 **无需 API Key，无需 Python、Node.js 或本地服务。** 使用你自己已经登录的 ChatGPT 网页账号。扩展本身开源免费，不包含 ChatGPT 订阅，也不增加账号额度。
+
+## 白璃三款仪表盘
+
+设置齿轮 → **白璃仪表盘**，可即时切换并自动保存。切换外观保留当前循环和统计。
+
+| B · 星盘罗仪 | C · 白玉阵台 | D · 悬浮玉简 |
+|---|---|---|
+| ![星盘](docs/images/layout-astrolabe.png) | ![阵台](docs/images/layout-platform.png) | ![玉简](docs/images/layout-tablet.png) |
+
+以上为实际本地渲染，数字为演示数据。人物支持头部轻动、尾巴摆动与行星环浮动；关闭宠物可恢复简洁浮窗。原有五款配色用于菜单。
 
 ## 它能帮你做什么
 

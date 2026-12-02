@@ -54,7 +54,7 @@
     #today{font-size:12px;letter-spacing:0}.dock{width:270px}.range{flex-wrap:wrap}.range #reset-today{margin-left:auto;padding:5px 7px}
 
     :host{pointer-events:none}button,.panel{pointer-events:auto}
-    #mascot{display:none;width:146px;height:174px;position:absolute;bottom:0;left:0;pointer-events:none;--column:0%;--head-angle:2deg;--tail-angle:4deg;--lift:-2px}
+    #mascot{display:none;width:146px;height:174px;position:absolute;bottom:0;left:0;pointer-events:none;--column:0%;--head-angle:.7deg;--tail-angle:4deg;--lift:-2px}
     :host([data-pet=true]){width:calc(270px + 150px * var(--pet-scale,1));height:calc(174px * var(--pet-scale,1));max-width:calc(100vw - 16px)}
     :host([data-pet=true]) #mascot{display:block;transform:scale(var(--pet-scale,1));transform-origin:bottom left}
     :host([data-pet=true]) .dock{position:absolute;right:0;bottom:6px;width:270px;padding-left:12px;gap:8px;border-radius:16px}
@@ -74,21 +74,71 @@
     #mascot[data-state=done] #pet-head{animation:baili-nod 1.1s ease-in-out 1}
     #mascot[data-greet=true] #pet-head{animation:baili-greet 1.2s ease-in-out 1}
     @keyframes baili-head{0%,34%,62%,100%{transform:rotate(0)}42%,51%{transform:rotate(var(--head-angle))}76%,83%{transform:rotate(calc(-1 * var(--head-angle)))}}
-    @keyframes baili-focus{0%,45%,100%{transform:rotate(0)}55%,72%{transform:rotate(2deg) translateY(1px)}}
+    @keyframes baili-focus{0%,45%,100%{transform:rotate(0)}55%,72%{transform:rotate(.8deg) translateY(.5px)}}
     @keyframes baili-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(var(--tail-angle))}}
     @keyframes baili-ring{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--lift))}}
-    @keyframes baili-nod{0%,100%{transform:rotate(0)}40%{transform:rotate(3deg) translateY(2px)}}
-    @keyframes baili-greet{0%,100%{transform:rotate(0)}45%{transform:rotate(-4deg)}}
-    :host([data-motion=lively]) #mascot{--head-angle:4deg;--tail-angle:8deg;--lift:-3px}
+    @keyframes baili-nod{0%,100%{transform:rotate(0)}40%{transform:rotate(1deg) translateY(1px)}}
+    @keyframes baili-greet{0%,100%{transform:rotate(0)}45%{transform:rotate(-1.5deg)}}
+    :host([data-motion=lively]) #mascot{--head-angle:1.2deg;--tail-angle:8deg;--lift:-3px}
     :host([data-motion=off]) #mascot .part{animation:none!important}
     :host([data-background=true]) #mascot .part{animation-play-state:paused!important}
     @media(prefers-reduced-motion:reduce){#mascot .part{animation:none!important}}
     @media(max-width:450px){:host([data-pet=true]){width:calc(100vw - 16px);height:calc(174px * var(--pet-scale,1) + 52px)}:host([data-pet=true]) #mascot{bottom:52px}:host([data-pet=true]) .dock{width:270px;max-width:100%}#today{font-size:11px}}
+
+    /* Three ornamental shells; all statistics and actions remain live DOM. */
+    .ornament{display:none;position:absolute;inset:0;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+    :host([data-pet=true]){width:350px;height:250px}
+    :host([data-pet=true]) .dock{width:218px;height:230px;bottom:0;right:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:block}
+    :host([data-pet=true]) .ornament{display:block;background-image:var(--art-astrolabe);height:218px}
+    :host([data-pet=true]) #mascot{left:0;bottom:29px;z-index:1}
+    :host([data-pet=true]) #capacity{position:absolute;left:61px;top:61px;width:96px;height:96px;background:conic-gradient(var(--ring-color,#d6b880) var(--ring,0%),#fff1 0);box-shadow:0 0 18px #b8a0ff20}
+    :host([data-pet=true]) #capacity span{width:88px;height:88px;background:#211b33;color:#f7e7ba;font-size:24px;font-family:Georgia,serif}
+    :host([data-pet=true]) .status{position:absolute;left:6px;bottom:0;width:170px;height:43px;padding:5px 10px;border:1px solid #c3a77780;border-radius:12px;background:#292139f2;text-align:center;color:#f1e4c6}
+    :host([data-pet=true]) #today{font-size:12px}:host([data-pet=true]) #label{color:#cbbfda;font-size:11px}
+    :host([data-pet=true]) #play{position:absolute;right:2px;bottom:2px;width:36px;height:36px;border:1px solid #c3a77799;background:#292139;color:#e8ce95;border-radius:50%}
+    :host([data-pet=true]) #settings{right:0;bottom:45px;opacity:1;pointer-events:auto;width:24px;height:24px;background:#292139;border:1px solid #c3a77770;color:#e8ce95}
+    :host([data-pet=true][data-layout=platform]){width:300px;height:calc(98px + 174px * var(--pet-scale,1))}
+    :host([data-pet=true][data-layout=platform]) #mascot{left:70px;bottom:88px}
+    :host([data-pet=true][data-layout=platform]) .dock{width:300px;height:111px}
+    :host([data-pet=true][data-layout=platform]) .ornament{background-image:var(--art-platform);height:111px}
+    :host([data-pet=true][data-layout=platform]) .status{left:53px;bottom:32px;width:190px;height:49px;background:transparent;border:0;color:#332a44}
+    :host([data-pet=true][data-layout=platform]) #label{color:#ece0f6;position:absolute;top:52px;width:190px;left:0}
+    :host([data-pet=true][data-layout=platform]) #capacity{left:28px;top:71px;width:44px;height:24px;border-radius:8px;box-shadow:none;background:#332744}
+    :host([data-pet=true][data-layout=platform]) #capacity span{width:44px;height:24px;font-size:12px;border-radius:8px;background:transparent}
+    :host([data-pet=true][data-layout=platform]) #play{right:30px;bottom:14px;width:30px;height:30px}
+    :host([data-pet=true][data-layout=platform]) #settings{right:5px;bottom:82px}
+    :host([data-pet=true][data-layout=tablet]){width:270px;height:260px}
+    :host([data-pet=true][data-layout=tablet]) #mascot{left:0;bottom:32px}
+    :host([data-pet=true][data-layout=tablet]) .dock{width:124px;height:260px}
+    :host([data-pet=true][data-layout=tablet]) .ornament{background-image:var(--art-tablet);height:260px}
+    :host([data-pet=true][data-layout=tablet]) #capacity{left:31px;top:49px;width:62px;height:62px}
+    :host([data-pet=true][data-layout=tablet]) #capacity span{width:56px;height:56px;font-size:18px}
+    :host([data-pet=true][data-layout=tablet]) .status{left:12px;top:120px;width:100px;height:51px;background:transparent;border:0;padding:0}
+    :host([data-pet=true][data-layout=tablet]) #today{white-space:normal;font-size:11px}
+    :host([data-pet=true][data-layout=tablet]) #label{font-size:10px}
+    :host([data-pet=true][data-layout=tablet]) #play{right:45px;bottom:49px;width:32px;height:32px}
+    :host([data-pet=true][data-layout=tablet]) #settings{right:0;bottom:16px}
+    @media(max-width:370px){:host([data-pet=true][data-layout=astrolabe]){width:310px}:host([data-pet=true][data-layout=astrolabe]) #mascot{left:-10px;transform:scale(.85)}}
+
+    :host([data-pet=true][data-layout=astrolabe]) #capacity span{padding-bottom:14px}
+    :host([data-pet=true][data-layout=astrolabe]) #label{position:absolute;bottom:100px;left:41px;width:124px;pointer-events:none}
+    :host([data-pet=true][data-layout=astrolabe]) .status{height:36px;background:linear-gradient(#f3edf6,#cbc1d8);color:#30273d}
+    :host([data-pet=true][data-layout=tablet]) .ornament{background-size:170% 100%;background-position:center}
+    :host([data-pet=true][data-layout=tablet]) #capacity{top:32px}
+    :host([data-pet=true][data-layout=tablet]) .status{top:104px}
+    :host([data-pet=true][data-layout=tablet]) #play{bottom:64px}
+
+    :host([data-pet=true][data-layout=platform]) #capacity{left:36px;top:77px;width:105px;height:13px;border-radius:7px;background:linear-gradient(to right,var(--ring-color,#b7a2d5) var(--ring,0%),#ffffff20 0)}
+    :host([data-pet=true][data-layout=platform]) #capacity span{position:absolute;left:110px;top:-5px;width:38px;height:23px;font:12px system-ui;color:#f1e4c6}
+    :host([data-pet=true][data-layout=platform]) #label{left:137px;top:44px;width:66px;font-size:10px}
+    :host([data-pet=true][data-layout=platform]) .status{left:39px;bottom:32px;width:190px}
+    :host([data-pet=true][data-layout=platform]) #play{right:34px;bottom:41px;width:28px;height:28px;background:#eee4f5;color:#40304a;border:1px solid #bc9b69}
+    #mascot[data-state=idle] #pet-head{rotate:8deg}
   </style>
   <section class="panel" id="panel" hidden aria-label="自动续聊设置">
-    <header><h3>自动续聊 <small>1.3.0</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
+    <header><h3>自动续聊 <small>1.4.0</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
     <div id="message"></div>
-    <label for="theme">浮窗主题</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
+    <label for="layout">白璃仪表盘</label><select id="layout"><option value="astrolabe">B · 星盘罗仪</option><option value="platform">C · 白玉阵台</option><option value="tablet">D · 悬浮玉简</option></select><label for="theme">菜单配色</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
     <label class="inline-check"><input type="checkbox" id="show-pet" checked>白璃宠物浮窗</label>
     <label for="pet-size">白璃大小</label><select id="pet-size"><option value="small">小巧</option><option value="normal">标准</option><option value="large">稍大</option></select>
     <label for="pet-motion">白璃动效</label><select id="pet-motion"><option value="gentle">轻柔</option><option value="lively">活泼</option><option value="off">关闭</option></select>
@@ -115,7 +165,7 @@
     <details><summary class="muted">统计方法与范围</summary><p class="hint">启发式估算：ASCII 每字符 0.25，汉字/日文/韩文每字符 1.5，其他字符每字符 2，向上取整。未使用模型分词器。隐藏推理、工具调用、图片音频及重复上下文未计入。相同消息按最高已观察长度记录；编辑缩短不回退，重新生成仅识别到新消息标识时另计。容量是历次观察文本累计，可能包含旧分支，不等于当前请求上下文。离线、休眠和未打开页面的活动无法补算。</p></details>
   </section>
   <div id="mascot" data-state="idle" aria-hidden="false"><div id="pet-tail" class="part"></div><div id="pet-body" class="part"></div><div id="pet-head" class="part"></div><div id="pet-ring" class="part"></div><button id="pet-touch" aria-label="轻触白璃，拖动可移动浮窗" title="白璃 · 点击歪头，拖动移动"></button><span id="pet-badge"></span></div>
-  <div class="dock"><button id="capacity" aria-label="查看对话容量估算"><span id="capacity-value">—</span></button><button class="status" id="stats-toggle" title="点击查看用量；拖动可贴边"><div id="today">今日 ≈0</div><span id="label">已完成 0/5</span></button><button id="play" aria-label="开始自动续聊" title="点击开始；拖动可移动">▶</button><button id="settings" aria-label="自动续聊设置" title="设置">⚙</button><div id="notice" hidden></div></div>`;
+  <div class="dock"><div class="ornament" aria-hidden="true"></div><button id="capacity" aria-label="查看对话容量估算"><span id="capacity-value">—</span></button><button class="status" id="stats-toggle" title="点击查看用量；拖动可贴边"><div id="today">今日 ≈0</div><span id="label">已完成 0/5</span></button><button id="play" aria-label="开始自动续聊" title="点击开始；拖动可移动">▶</button><button id="settings" aria-label="自动续聊设置" title="设置">⚙</button><div id="notice" hidden></div></div>`;
   document.documentElement.append(host);
   const $ = id => root.getElementById(id);
   let saved = {text:'继续',delay:3,limit:5,rules:[]}, loaded = false, busy = false, localError = '', moving = null, suppressClick = false;
@@ -126,6 +176,11 @@
   host.style.setProperty('--baili-atlas',`url("${atlas}")`);
   function applyPet(value){petPrefs={size:['small','normal','large'].includes(value?.size)?value.size:'normal',show:value?.show!==false,motion:['gentle','lively','off'].includes(value?.motion)?value.motion:'gentle'};host.style.setProperty('--pet-scale',String({small:.85,normal:1,large:1.15}[petPrefs.size]));$('pet-size').value=petPrefs.size;host.dataset.pet=String(petPrefs.show);host.dataset.motion=petPrefs.motion;$('show-pet').checked=petPrefs.show;$('pet-motion').value=petPrefs.motion;}
   applyPet(petPrefs);
+  for(const name of ['astrolabe','platform','tablet']){const path='assets/baili/'+name+'.png';host.style.setProperty('--art-'+name,`url("${chrome.runtime?.getURL?chrome.runtime.getURL(path):path}")`);}
+  function applyLayout(value){const layout=['astrolabe','platform','tablet'].includes(value)?value:'astrolabe';host.dataset.layout=layout;$('layout').value=layout;}
+  applyLayout('astrolabe');
+  $('layout').onchange=async()=>{const old=host.dataset.layout;applyLayout($('layout').value);place();try{await chrome.storage.local.set({chatContinueLayout:host.dataset.layout});}catch(e){applyLayout(old);place();fail(e);}};
+
   function visibility(){host.dataset.background=String(document.hidden);}
   document.addEventListener('visibilitychange',visibility);visibility();
   async function savePet(){const old={...petPrefs},next={show:$('show-pet').checked,motion:$('pet-motion').value,size:$('pet-size').value};applyPet(next);place();try{await chrome.storage.local.set({chatContinuePet:next});}catch(e){applyPet(old);fail(e);}}
@@ -135,7 +190,7 @@
   function applyTheme(value){const theme=themes.includes(value)?value:'gold';host.dataset.theme=theme;$('theme').value=theme;}
   applyTheme('gold');
   $('theme').onchange=async()=>{const previous=host.dataset.theme;const theme=$('theme').value;applyTheme(theme);try{await chrome.storage.local.set({chatContinueTheme:theme});}catch(e){applyTheme(previous);fail(e);}};
-  chrome.storage.onChanged?.addListener((changes,area)=>{if(area==='local'&&changes.chatContinueTheme)applyTheme(changes.chatContinueTheme.newValue);if(area==='local'&&changes.chatContinuePet){applyPet(changes.chatContinuePet.newValue);place();}});
+  chrome.storage.onChanged?.addListener((changes,area)=>{if(area==='local'&&changes.chatContinueLayout){applyLayout(changes.chatContinueLayout.newValue);place();}if(area==='local'&&changes.chatContinueTheme)applyTheme(changes.chatContinueTheme.newValue);if(area==='local'&&changes.chatContinuePet){applyPet(changes.chatContinuePet.newValue);place();}});
   const fmt=n=>n>=1000000?(n/1000000).toFixed(2)+'m':n>=1000?(n/1000).toFixed(1)+'k':Math.round(n).toLocaleString();
   const put=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
   const clamp=(n,min,max)=>Math.max(min,Math.min(Math.max(min,max),n));
@@ -233,6 +288,6 @@
   root.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-days]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dateRange(Number(b.dataset.days));renderStats();});
   for(const id of ['from-date','to-date'])$(id).onchange=()=>{statKey='';root.querySelectorAll('[data-days]').forEach(b=>b.setAttribute('aria-pressed','false'));renderStats();};
   $('export').onclick=()=>{const csv='\ufeff日期,输入估算Token,回复估算Token,合计估算Token\r\n'+historyRows.map(([d,v])=>`${d},${v.input},${v.output},${v.input+v.output}`).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ChatContinue-每日文本估算.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);};
-  chrome.storage.local.get(['chatContinueConfig','chatContinuePosition','chatContinueTokenPrefs','chatContinueTheme','chatContinuePet']).then(r=>{applyTheme(r.chatContinueTheme);applyPet(r.chatContinuePet);const p=r.chatContinuePosition;if(p&&['left','right'].includes(p.edge)&&Number.isFinite(p.y))position={edge:p.edge,y:clamp(p.y,0,1)};const pref=r.chatContinueTokenPrefs;if(pref)prefs={capacity:Number.isInteger(pref.capacity)&&pref.capacity>=0&&pref.capacity<=10000000?pref.capacity:0,show:pref.show!==false};$('show-tokens').checked=prefs.show;saved=C.validate(r.chatContinueConfig||saved);populate();dateRange(7);loaded=true;render();}).catch(e=>{loaded=true;fail(e);});
+  chrome.storage.local.get(['chatContinueConfig','chatContinuePosition','chatContinueTokenPrefs','chatContinueTheme','chatContinuePet','chatContinueLayout']).then(r=>{applyLayout(r.chatContinueLayout);applyTheme(r.chatContinueTheme);applyPet(r.chatContinuePet);const p=r.chatContinuePosition;if(p&&['left','right'].includes(p.edge)&&Number.isFinite(p.y))position={edge:p.edge,y:clamp(p.y,0,1)};const pref=r.chatContinueTokenPrefs;if(pref)prefs={capacity:Number.isInteger(pref.capacity)&&pref.capacity>=0&&pref.capacity<=10000000?pref.capacity:0,show:pref.show!==false};$('show-tokens').checked=prefs.show;saved=C.validate(r.chatContinueConfig||saved);populate();dateRange(7);loaded=true;render();}).catch(e=>{loaded=true;fail(e);});
   setInterval(render,500);render();
 })();
