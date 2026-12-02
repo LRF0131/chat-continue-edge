@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.4.0-87ceb0)
+![Version](https://img.shields.io/badge/version-1.4.1-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 

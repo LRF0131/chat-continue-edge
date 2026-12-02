@@ -65,7 +65,7 @@
     #mascot .part{position:absolute;background-image:var(--baili-atlas);background-size:300% 400%;background-repeat:no-repeat;background-position-x:var(--column);pointer-events:none}
     #pet-tail{width:112px;height:112px;left:-12px;bottom:0;background-position-y:66.666667%;transform-origin:80% 80%;animation:baili-tail 7s ease-in-out infinite}
     #pet-body{width:128px;height:128px;left:21px;bottom:-14px;background-position-y:33.333333%}
-    #pet-head{width:118px;height:118px;left:27px;top:-8px;background-position-y:0%;transform-origin:50% 82%;animation:baili-head 11s ease-in-out infinite}
+    #pet-head{width:118px;height:118px;left:24px;top:-10px;background-position-y:0%;transform-origin:55% 90%;animation:baili-head 11s ease-in-out infinite}
     #pet-ring{width:136px;height:136px;left:12px;bottom:-40px;background-position-y:100%;animation:baili-ring 5s ease-in-out infinite}
     #pet-touch{position:absolute;left:52px;top:64px;width:64px;height:54px;border:0;border-radius:50%;background:transparent;padding:0;pointer-events:auto;cursor:grab;touch-action:none}
     #pet-badge{position:absolute;right:1px;top:22px;color:var(--accent);font-size:17px;pointer-events:none}
@@ -98,7 +98,7 @@
     :host([data-pet=true]) #play{position:absolute;right:2px;bottom:2px;width:36px;height:36px;border:1px solid #c3a77799;background:#292139;color:#e8ce95;border-radius:50%}
     :host([data-pet=true]) #settings{right:0;bottom:45px;opacity:1;pointer-events:auto;width:24px;height:24px;background:#292139;border:1px solid #c3a77770;color:#e8ce95}
     :host([data-pet=true][data-layout=platform]){width:300px;height:calc(98px + 174px * var(--pet-scale,1))}
-    :host([data-pet=true][data-layout=platform]) #mascot{left:70px;bottom:88px}
+    :host([data-pet=true][data-layout=platform]) #mascot{left:calc(50% - 89px * var(--pet-scale,1));bottom:88px}
     :host([data-pet=true][data-layout=platform]) .dock{width:300px;height:111px}
     :host([data-pet=true][data-layout=platform]) .ornament{background-image:var(--art-platform);height:111px}
     :host([data-pet=true][data-layout=platform]) .status{left:53px;bottom:32px;width:190px;height:49px;background:transparent;border:0;color:#332a44}
@@ -136,7 +136,7 @@
     #mascot[data-state=idle] #pet-head{rotate:8deg}
   </style>
   <section class="panel" id="panel" hidden aria-label="自动续聊设置">
-    <header><h3>自动续聊 <small>1.4.0</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
+    <header><h3>自动续聊 <small>1.4.1</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
     <div id="message"></div>
     <label for="layout">白璃仪表盘</label><select id="layout"><option value="astrolabe">B · 星盘罗仪</option><option value="platform">C · 白玉阵台</option><option value="tablet">D · 悬浮玉简</option></select><label for="theme">菜单配色</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
     <label class="inline-check"><input type="checkbox" id="show-pet" checked>白璃宠物浮窗</label>

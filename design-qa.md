@@ -15,3 +15,5 @@ Focused inspection: full widget crops at DPR 2 show all ring ticks, labels, prog
 Evidence: docs/images/layout-astrolabe.png, layout-platform.png, layout-tablet.png. Local Edge and Chrome isolated rendering passed. No real chat messages sent.
 
 Iteration 3: user identified excessive idle head tilt. Corrected intrinsic pose with +8deg independent head rotation; reduced gentle amplitude to 0.7deg and lively to 1.2deg, greeting to 1.5deg. Re-rendered idle platform and visually checked eye line and neck alignment. Local browser assertions passed.
+
+2026-12-03 v1.4.1: corrected head/neck anchor and scale-aware body centering on platform following user feedback. Captured and inspected platform at standard size; local render and all size/viewport assertions passed. Original concept has richer illustration details; this is not a pixel-identical reproduction.
