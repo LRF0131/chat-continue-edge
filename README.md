@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.2.3-87ceb0)
+![Version](https://img.shields.io/badge/version-1.2.4-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 
@@ -59,8 +59,8 @@
 
 前往 [最新 Release](https://github.com/LRF0131/chat-continue-edge/releases/latest)：
 
-- Edge：下载 `ChatContinue-Edge-v1.2.3.zip`。
-- Chrome：下载 `ChatContinue-Chrome-v1.2.3.zip`。
+- Edge：下载 `ChatContinue-Edge-v1.2.4.zip`。
+- Chrome：下载 `ChatContinue-Chrome-v1.2.4.zip`。
 
 解压到一个固定文件夹。**后续不要删除或移动它**，浏览器会从该目录加载扩展。
 
@@ -141,7 +141,7 @@ flowchart LR
 | `background.js` | 后台闹钟辅助调度 |
 | `popup.*` | 浏览器工具栏弹窗 |
 
-本地已完成续聊、统计与浮窗的隔离回归测试；此前版本观察过 Edge 实机文本统计增长。1.2.3 的新增重置与外部点击交互通过隔离测试，尚未完成长期实机验收。Chrome 包不冒充已完成真实发送验收。
+本地已完成续聊、统计与浮窗的隔离回归测试；此前版本观察过 Edge 实机文本统计增长。1.2.4 的新增重置与外部点击交互通过隔离测试，尚未完成长期实机验收。Chrome 包不冒充已完成真实发送验收。
 
 遇到问题请 [提交 Issue](https://github.com/LRF0131/chat-continue-edge/issues)，附浏览器版本、扩展版本、复现步骤和脱敏截图；不要提交聊天隐私或登录信息。
 

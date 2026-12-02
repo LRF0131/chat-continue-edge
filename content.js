@@ -97,12 +97,22 @@
     return C.normalize(el.innerText);
   }
   const sameText=(actual,planned)=>C.normalize(actual).replace(/\u00a0/g,' ')===C.normalize(planned).replace(/\u00a0/g,' ');
+  function readUserMessage(el) {
+    // Prefer the actual text bubble over an outer message wrapper with controls.
+    const bubble=el.matches('[data-user-message-bubble="true"]')?el:el.querySelector('[data-user-message-bubble="true"]')||el;
+    if(!bubble.querySelector('p,div,ul,ol,table,pre')){
+      const clone=bubble.cloneNode(true);
+      clone.querySelectorAll('br').forEach(br=>br.replaceWith('\n'));
+      return C.normalize(clone.textContent);
+    }
+    return readEditor(bubble);
+  }
   function snapshot() {
     const editor = resolveEditor();
     const stops = [...document.querySelectorAll('button[data-testid="stop-button"],button[aria-label="Stop streaming"],button[aria-label="停止生成"],[data-thread-composer-backdrop] button[aria-label="停止"],[data-thread-composer-backdrop] button[aria-label="Stop"]')].filter(shown);
     const send = unique('button[data-testid="send-button"],[data-thread-composer-backdrop] button[aria-label="发送"],[data-thread-composer-backdrop] button[aria-label="Send"]');
     const currentMessage = el => shown(el.closest('[data-talvt-turn-state]') || el);
-    const users = [...document.querySelectorAll('[data-message-author-role="user"],[data-user-message-bubble="true"]')].filter(currentMessage);
+    const users = [...document.querySelectorAll('[data-message-author-role="user"],[data-user-message-bubble="true"]')].filter(currentMessage).filter(el=>!el.querySelector('[data-message-author-role="user"],[data-user-message-bubble="true"]'));
     const assistants = [...document.querySelectorAll('[data-message-author-role="assistant"],[data-chatgpt-assistant-response]')].filter(currentMessage);
     const last = assistants.at(-1);
     const afterUser = !!last && (!users.length || !!(users.at(-1).compareDocumentPosition(last) & Node.DOCUMENT_POSITION_FOLLOWING));
@@ -187,7 +197,7 @@
       if (phase === 'await-start') {
         const newUsers = s.userIds.filter(id => !countAtSend.userIds.has(id));
         const userConfirmed = newUsers.length === 1 && newUsers[0] === s.lastUserId;
-        if (userConfirmed && !sameText(s.lastUser.innerText,expected)) throw Error('页面新增的用户消息与本轮预设不一致，已暂停');
+        if (userConfirmed && !sameText(readUserMessage(s.lastUser),expected)) throw Error(`页面新增的用户消息与本轮预设不一致（预设 ${expected.length} 字符，消息 ${readUserMessage(s.lastUser).length} 字符），已暂停；不重复发送`);
         if (newUsers.length > 1) throw Error('出现额外用户消息，已暂停，避免轮次错位');
         if (userConfirmed && (s.streaming || (s.lastAssistantId !== countAtSend.lastAssistantId && s.ready))) {
           acknowledgedUser = s.lastUserId;
