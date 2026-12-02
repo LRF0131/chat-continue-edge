@@ -1,4 +1,4 @@
-自动续聊 v1.2.4 — Edge / Chrome
+自动续聊 v1.3.0 — Edge / Chrome
 
 Edge：edge://extensions → 开发人员模式 → 加载解压缩的扩展。
 Chrome：chrome://extensions → 开发者模式 → 加载已解压的扩展程序。
@@ -8,3 +8,5 @@ Chrome：chrome://extensions → 开发者模式 → 加载已解压的扩展程
 Edge 有 Windows 实机记录；Chrome 共用标准 MV3 实现，尚未完成登录聊天端到端验收。
 不要删除安装文件夹；更新前停止循环，覆盖文件、重新加载扩展并刷新聊天页。
 详细功能、数据范围、Token 估算限制见 README.md。
+
+白璃大小、动效和开关在网页浮窗齿轮中。动态演示：打开 docs/baili-preview.html，不会发送聊天消息。

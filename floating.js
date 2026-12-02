@@ -52,11 +52,47 @@
     .bar{background:var(--accent)}.range button[aria-pressed=true]{background:var(--border);color:var(--ink)}
     .stat-tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}.rule{border-color:var(--border)}
     #today{font-size:12px;letter-spacing:0}.dock{width:270px}.range{flex-wrap:wrap}.range #reset-today{margin-left:auto;padding:5px 7px}
+
+    :host{pointer-events:none}button,.panel{pointer-events:auto}
+    #mascot{display:none;width:146px;height:174px;position:absolute;bottom:0;left:0;pointer-events:none;--column:0%;--head-angle:2deg;--tail-angle:4deg;--lift:-2px}
+    :host([data-pet=true]){width:calc(270px + 150px * var(--pet-scale,1));height:calc(174px * var(--pet-scale,1));max-width:calc(100vw - 16px)}
+    :host([data-pet=true]) #mascot{display:block;transform:scale(var(--pet-scale,1));transform-origin:bottom left}
+    :host([data-pet=true]) .dock{position:absolute;right:0;bottom:6px;width:270px;padding-left:12px;gap:8px;border-radius:16px}
+    :host([data-pet=true]) #capacity{position:static;order:1;width:32px;height:32px;pointer-events:auto}
+    :host([data-pet=true]) .status{order:0}:host([data-pet=true]) #play{order:2}:host([data-pet=true]) #settings{order:3}
+    :host([data-pet=true]) #capacity span{width:28px;height:28px;font-size:9px}
+    :host([data-pet=true]) .panel{z-index:5}
+    #mascot .part{position:absolute;background-image:var(--baili-atlas);background-size:300% 400%;background-repeat:no-repeat;background-position-x:var(--column);pointer-events:none}
+    #pet-tail{width:112px;height:112px;left:-12px;bottom:0;background-position-y:66.666667%;transform-origin:80% 80%;animation:baili-tail 7s ease-in-out infinite}
+    #pet-body{width:128px;height:128px;left:21px;bottom:-14px;background-position-y:33.333333%}
+    #pet-head{width:118px;height:118px;left:27px;top:-8px;background-position-y:0%;transform-origin:50% 82%;animation:baili-head 11s ease-in-out infinite}
+    #pet-ring{width:136px;height:136px;left:12px;bottom:-40px;background-position-y:100%;animation:baili-ring 5s ease-in-out infinite}
+    #pet-touch{position:absolute;left:52px;top:64px;width:64px;height:54px;border:0;border-radius:50%;background:transparent;padding:0;pointer-events:auto;cursor:grab;touch-action:none}
+    #pet-badge{position:absolute;right:1px;top:22px;color:var(--accent);font-size:17px;pointer-events:none}
+    #mascot[data-state=working]{--column:50%}#mascot[data-state=done]{--column:100%}
+    #mascot[data-state=working] #pet-head{animation-name:baili-focus}
+    #mascot[data-state=done] #pet-head{animation:baili-nod 1.1s ease-in-out 1}
+    #mascot[data-greet=true] #pet-head{animation:baili-greet 1.2s ease-in-out 1}
+    @keyframes baili-head{0%,34%,62%,100%{transform:rotate(0)}42%,51%{transform:rotate(var(--head-angle))}76%,83%{transform:rotate(calc(-1 * var(--head-angle)))}}
+    @keyframes baili-focus{0%,45%,100%{transform:rotate(0)}55%,72%{transform:rotate(2deg) translateY(1px)}}
+    @keyframes baili-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(var(--tail-angle))}}
+    @keyframes baili-ring{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--lift))}}
+    @keyframes baili-nod{0%,100%{transform:rotate(0)}40%{transform:rotate(3deg) translateY(2px)}}
+    @keyframes baili-greet{0%,100%{transform:rotate(0)}45%{transform:rotate(-4deg)}}
+    :host([data-motion=lively]) #mascot{--head-angle:4deg;--tail-angle:8deg;--lift:-3px}
+    :host([data-motion=off]) #mascot .part{animation:none!important}
+    :host([data-background=true]) #mascot .part{animation-play-state:paused!important}
+    @media(prefers-reduced-motion:reduce){#mascot .part{animation:none!important}}
+    @media(max-width:450px){:host([data-pet=true]){width:calc(100vw - 16px);height:calc(174px * var(--pet-scale,1) + 52px)}:host([data-pet=true]) #mascot{bottom:52px}:host([data-pet=true]) .dock{width:270px;max-width:100%}#today{font-size:11px}}
   </style>
   <section class="panel" id="panel" hidden aria-label="自动续聊设置">
-    <header><h3>自动续聊 <small>1.2.4</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
+    <header><h3>自动续聊 <small>1.3.0</small></h3><button class="close" id="close-settings" aria-label="关闭设置">×</button></header>
     <div id="message"></div>
     <label for="theme">浮窗主题</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
+    <label class="inline-check"><input type="checkbox" id="show-pet" checked>白璃宠物浮窗</label>
+    <label for="pet-size">白璃大小</label><select id="pet-size"><option value="small">小巧</option><option value="normal">标准</option><option value="large">稍大</option></select>
+    <label for="pet-motion">白璃动效</label><select id="pet-motion"><option value="gentle">轻柔</option><option value="lively">活泼</option><option value="off">关闭</option></select>
+    <p class="hint">轻触白璃歪头回应，拖动脸部或数据条移动。后台暂停装饰动画，续聊不受影响。关闭宠物可恢复简洁浮窗。</p>
     <label for="text">每次发送的文字</label><textarea id="text" maxlength="100000">继续</textarea>
     <div class="row"><label>结束后等几秒<input id="delay" type="number" min="1" max="3600" value="3"></label><label>发送几次（0 不限）<input id="limit" type="number" min="0" max="10000" value="5"></label></div>
     <p class="hint">默认即可用：继续 · 等 3 秒 · 5 次。若当前回复已结束，开始后直接倒计时；仍在生成则先等待。点圆钮开始，再点暂停。</p>
@@ -75,20 +111,31 @@
     <div class="row"><label>开始日期<input id="from-date" type="date"></label><label>结束日期<input id="to-date" type="date"></label></div>
     <div id="chart" aria-label="所选日期用量趋势"></div><div class="split"><span id="chart-start"></span><span id="chart-end"></span></div>
     <p id="range-total" class="hint"></p><div id="history-list"><table><thead><tr><th>日期</th><th>输入</th><th>回复</th><th>合计</th></tr></thead><tbody id="history"></tbody></table></div><button id="export" style="margin-top:12px">导出所选 CSV</button></div>
-    <p id="stats-error" class="error"></p><p class="hint">≈ 可见文本估算，非实际账单或剩余额度。只统计扩展观察到的新增文本；首次加载旧历史不算今日。日期按电脑本地时区。仅本机保存，不存正文，不连接白璃。</p>
+    <p id="stats-error" class="error"></p><p class="hint">≈ 可见文本估算，非实际账单或剩余额度。只统计扩展观察到的新增文本；首次加载旧历史不算今日。日期按电脑本地时区。仅本机保存，不存正文，不连接 DSH 白璃服务。</p>
     <details><summary class="muted">统计方法与范围</summary><p class="hint">启发式估算：ASCII 每字符 0.25，汉字/日文/韩文每字符 1.5，其他字符每字符 2，向上取整。未使用模型分词器。隐藏推理、工具调用、图片音频及重复上下文未计入。相同消息按最高已观察长度记录；编辑缩短不回退，重新生成仅识别到新消息标识时另计。容量是历次观察文本累计，可能包含旧分支，不等于当前请求上下文。离线、休眠和未打开页面的活动无法补算。</p></details>
   </section>
+  <div id="mascot" data-state="idle" aria-hidden="false"><div id="pet-tail" class="part"></div><div id="pet-body" class="part"></div><div id="pet-head" class="part"></div><div id="pet-ring" class="part"></div><button id="pet-touch" aria-label="轻触白璃，拖动可移动浮窗" title="白璃 · 点击歪头，拖动移动"></button><span id="pet-badge"></span></div>
   <div class="dock"><button id="capacity" aria-label="查看对话容量估算"><span id="capacity-value">—</span></button><button class="status" id="stats-toggle" title="点击查看用量；拖动可贴边"><div id="today">今日 ≈0</div><span id="label">已完成 0/5</span></button><button id="play" aria-label="开始自动续聊" title="点击开始；拖动可移动">▶</button><button id="settings" aria-label="自动续聊设置" title="设置">⚙</button><div id="notice" hidden></div></div>`;
   document.documentElement.append(host);
   const $ = id => root.getElementById(id);
   let saved = {text:'继续',delay:3,limit:5,rules:[]}, loaded = false, busy = false, localError = '', moving = null, suppressClick = false;
   let position={edge:'right',y:0.75};
   let prefs={capacity:0,show:true},statTab='daily',statKey='',historyRows=[];
+  let petPrefs={show:true,motion:'gentle',size:'normal'},greetTimer;
+  const atlas=chrome.runtime?.getURL?chrome.runtime.getURL('assets/baili/atlas.png'):'assets/baili/atlas.png';
+  host.style.setProperty('--baili-atlas',`url("${atlas}")`);
+  function applyPet(value){petPrefs={size:['small','normal','large'].includes(value?.size)?value.size:'normal',show:value?.show!==false,motion:['gentle','lively','off'].includes(value?.motion)?value.motion:'gentle'};host.style.setProperty('--pet-scale',String({small:.85,normal:1,large:1.15}[petPrefs.size]));$('pet-size').value=petPrefs.size;host.dataset.pet=String(petPrefs.show);host.dataset.motion=petPrefs.motion;$('show-pet').checked=petPrefs.show;$('pet-motion').value=petPrefs.motion;}
+  applyPet(petPrefs);
+  function visibility(){host.dataset.background=String(document.hidden);}
+  document.addEventListener('visibilitychange',visibility);visibility();
+  async function savePet(){const old={...petPrefs},next={show:$('show-pet').checked,motion:$('pet-motion').value,size:$('pet-size').value};applyPet(next);place();try{await chrome.storage.local.set({chatContinuePet:next});}catch(e){applyPet(old);fail(e);}}
+  $('show-pet').onchange=savePet;$('pet-motion').onchange=savePet;$('pet-size').onchange=savePet;
+  $('pet-touch').onclick=()=>{if(suppressClick){suppressClick=false;return;}clearTimeout(greetTimer);$('mascot').dataset.greet='true';greetTimer=setTimeout(()=>{$('mascot').dataset.greet='false';},1250);};
   const themes=['gold','ice','lavender','mint','silver'];
   function applyTheme(value){const theme=themes.includes(value)?value:'gold';host.dataset.theme=theme;$('theme').value=theme;}
   applyTheme('gold');
   $('theme').onchange=async()=>{const previous=host.dataset.theme;const theme=$('theme').value;applyTheme(theme);try{await chrome.storage.local.set({chatContinueTheme:theme});}catch(e){applyTheme(previous);fail(e);}};
-  chrome.storage.onChanged?.addListener((changes,area)=>{if(area==='local'&&changes.chatContinueTheme)applyTheme(changes.chatContinueTheme.newValue);});
+  chrome.storage.onChanged?.addListener((changes,area)=>{if(area==='local'&&changes.chatContinueTheme)applyTheme(changes.chatContinueTheme.newValue);if(area==='local'&&changes.chatContinuePet){applyPet(changes.chatContinuePet.newValue);place();}});
   const fmt=n=>n>=1000000?(n/1000000).toFixed(2)+'m':n>=1000?(n/1000).toFixed(1)+'k':Math.round(n).toLocaleString();
   const put=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
   const clamp=(n,min,max)=>Math.max(min,Math.min(Math.max(min,max),n));
@@ -116,6 +163,7 @@
   function fail(e){localError=e.message||String(e);$('error').textContent=localError;render();}
   function render(){
     const s=api.status(), running=['watching','countdown','filling','await-start','await-end'].includes(s.phase);
+    $('mascot').dataset.state=running?'working':s.phase==='done'?'done':'idle';$('pet-badge').textContent=localError||s.phase==='paused'?'?':s.phase==='stopped'?'z':'';
     const labels={idle:'点击开始',stopped:'已停止',paused:'已暂停',watching:'等待回复结束',countdown:'即将发送',filling:'正在核对文字','await-start':'确认发送中','await-end':'等待本轮回复',done:'本次完成',preview:'填入测试完成'};
     $('play').textContent=localError?'!':s.phase==='countdown'?String(s.remaining):running?'Ⅱ':s.phase==='done'||s.phase==='preview'?'✓':'▶';
     $('play').dataset.running=String(running);$('play').dataset.phase=localError?'paused':s.phase;
@@ -140,7 +188,7 @@
   $('preview').onclick=async()=>{try{await save();localError='';api.action('preview',saved);$('panel').hidden=true;render();}catch(e){fail(e);}};
   $('stop').onclick=()=>{localError='';api.action('stop');render();};
   $('add').onclick=()=>{if($('rules').children.length<200)addRule();};
-  for(const grip of [$('play'),root.querySelector('.status')]){
+  for(const grip of [$('play'),root.querySelector('.status'),$('pet-touch')]){
     grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=host.getBoundingClientRect();moving={x:e.clientX,y:e.clientY,left:r.left,top:r.top};suppressClick=false;grip.setPointerCapture(e.pointerId);});
     grip.addEventListener('pointermove',e=>{if(!moving)return;const dx=e.clientX-moving.x,dy=e.clientY-moving.y;if(Math.hypot(dx,dy)<6&&!suppressClick)return;suppressClick=true;host.style.right='auto';host.style.bottom='auto';host.style.left=clamp(moving.left+dx,8,innerWidth-host.offsetWidth-8)+'px';host.style.top=clamp(moving.top+dy,8,innerHeight-host.offsetHeight-8)+'px';});
     grip.addEventListener('pointerup',()=>{if(!moving)return;const dragged=suppressClick;moving=null;if(dragged){const r=host.getBoundingClientRect();position={edge:r.left+r.width/2<innerWidth/2?'left':'right',y:clamp((r.top-8)/Math.max(1,innerHeight-r.height-16),0,1)};chrome.storage.local.set({chatContinuePosition:position}).catch(fail);}place();});
@@ -185,6 +233,6 @@
   root.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{root.querySelectorAll('[data-days]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dateRange(Number(b.dataset.days));renderStats();});
   for(const id of ['from-date','to-date'])$(id).onchange=()=>{statKey='';root.querySelectorAll('[data-days]').forEach(b=>b.setAttribute('aria-pressed','false'));renderStats();};
   $('export').onclick=()=>{const csv='\ufeff日期,输入估算Token,回复估算Token,合计估算Token\r\n'+historyRows.map(([d,v])=>`${d},${v.input},${v.output},${v.input+v.output}`).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='ChatContinue-每日文本估算.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);};
-  chrome.storage.local.get(['chatContinueConfig','chatContinuePosition','chatContinueTokenPrefs','chatContinueTheme']).then(r=>{applyTheme(r.chatContinueTheme);const p=r.chatContinuePosition;if(p&&['left','right'].includes(p.edge)&&Number.isFinite(p.y))position={edge:p.edge,y:clamp(p.y,0,1)};const pref=r.chatContinueTokenPrefs;if(pref)prefs={capacity:Number.isInteger(pref.capacity)&&pref.capacity>=0&&pref.capacity<=10000000?pref.capacity:0,show:pref.show!==false};$('show-tokens').checked=prefs.show;saved=C.validate(r.chatContinueConfig||saved);populate();dateRange(7);loaded=true;render();}).catch(e=>{loaded=true;fail(e);});
+  chrome.storage.local.get(['chatContinueConfig','chatContinuePosition','chatContinueTokenPrefs','chatContinueTheme','chatContinuePet']).then(r=>{applyTheme(r.chatContinueTheme);applyPet(r.chatContinuePet);const p=r.chatContinuePosition;if(p&&['left','right'].includes(p.edge)&&Number.isFinite(p.y))position={edge:p.edge,y:clamp(p.y,0,1)};const pref=r.chatContinueTokenPrefs;if(pref)prefs={capacity:Number.isInteger(pref.capacity)&&pref.capacity>=0&&pref.capacity<=10000000?pref.capacity:0,show:pref.show!==false};$('show-tokens').checked=prefs.show;saved=C.validate(r.chatContinueConfig||saved);populate();dateRange(7);loaded=true;render();}).catch(e=>{loaded=true;fail(e);});
   setInterval(render,500);render();
 })();

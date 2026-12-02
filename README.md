@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.2.4-87ceb0)
+![Version](https://img.shields.io/badge/version-1.3.0-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 
@@ -34,7 +34,27 @@
 
 适合分段写作、逐步整理资料，以及你希望按固定指令继续的长对话。复杂任务仍需要你判断结果和下一步。
 
-## 界面预览
+## 白璃动态宠物（v1.3.0）
+
+白璃加入浮窗：待机双手放膝前乖巧坐着，运行时看面板，完成时抱勾选宝石。保留龙角、服饰、龙尾和金色行星环。
+
+- 容量圆环收在数据牌右侧，白璃服饰和行星环无遮挡；窄窗口数据牌排列在宠物下方。
+- 头部轻微歪动，完成时点头；轻触脸部可歪头回应。
+- 尾巴轻摇，行星环缓慢浮动；文字和按钮保持稳定。
+- 齿轮设置支持宠物开关、三档大小和关闭/轻柔/活泼动效。
+- 页面在后台时暂停装饰动画；系统偏好减少动态效果时关闭动画。续聊逻辑独立运行。
+- 可从脸部或数据条拖动；透明区域不拦截网页，仅脸部交互区和实际按钮接收鼠标。
+- 不安装、不修改或连接 DSH 白璃。新增图片资源只向 chatgpt.com 页面开放，无新权限。
+
+以下为真实界面代码在本地演示数据下的截图，非登录聊天验收：
+
+![白璃待机](docs/images/baili-idle.png)
+![白璃运行中](docs/images/baili-working.png)
+![白璃已完成](docs/images/baili-done.png)
+
+下载解压后可在本机打开 `docs/baili-preview.html` 查看动画，无需登录，不会发送消息。头部、身体、尾巴和行星环使用新生成的透明图集分层，属于轻量 CSS 动效，并非 Live2D。
+
+## 早期界面概念图
 
 下图是依据当前界面布局与主题配色制作的**展示示意图**，使用演示数据，不是实时账号截图；实际界面以安装版本为准。
 
@@ -59,8 +79,8 @@
 
 前往 [最新 Release](https://github.com/LRF0131/chat-continue-edge/releases/latest)：
 
-- Edge：下载 `ChatContinue-Edge-v1.2.4.zip`。
-- Chrome：下载 `ChatContinue-Chrome-v1.2.4.zip`。
+- Edge：下载 `ChatContinue-Edge-v1.3.0.zip`。
+- Chrome：下载 `ChatContinue-Chrome-v1.3.0.zip`。
 
 解压到一个固定文件夹。**后续不要删除或移动它**，浏览器会从该目录加载扩展。
 
@@ -141,7 +161,7 @@ flowchart LR
 | `background.js` | 后台闹钟辅助调度 |
 | `popup.*` | 浏览器工具栏弹窗 |
 
-本地已完成续聊、统计与浮窗的隔离回归测试；此前版本观察过 Edge 实机文本统计增长。1.2.4 的新增重置与外部点击交互通过隔离测试，尚未完成长期实机验收。Chrome 包不冒充已完成真实发送验收。
+本地已完成续聊、统计与浮窗的隔离回归测试；此前版本观察过 Edge 实机文本统计增长。1.3.0 的新增重置与外部点击交互通过隔离测试，尚未完成长期实机验收。Chrome 包不冒充已完成真实发送验收。
 
 遇到问题请 [提交 Issue](https://github.com/LRF0131/chat-continue-edge/issues)，附浏览器版本、扩展版本、复现步骤和脱敏截图；不要提交聊天隐私或登录信息。
 
