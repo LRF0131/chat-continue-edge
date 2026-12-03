@@ -70,9 +70,10 @@
     if (!picking || !e.isTrusted) return;
     const path=e.composedPath();let chosen=path.find(el=>el instanceof Element && editable(el));
     if (!chosen || !shown(chosen)) return;
+    if(path.some(el=>el?.id==='chat-continue-floating')||chosen.getRootNode()?.host?.id==='chat-continue-floating')return;
     while(editable(chosen.parentElement))chosen=chosen.parentElement;
     manualEditor=chosen;manualRoute=route();picking=false;pickBanner?.remove();pickBanner=null;
-    reason='已手动定位输入框；请重新打开扩展，先做仅填入测试';record(reason);
+    currentSnapshot=snapshot();reason='已手动定位输入框；可打开浮窗设置做仅填入测试，再开始循环';record(reason);
   },true);
   document.addEventListener('keydown',e=>{if(picking&&e.key==='Escape'){picking=false;pickBanner?.remove();pickBanner=null;reason='已取消手动定位';}},true);
   function unique(selector) {

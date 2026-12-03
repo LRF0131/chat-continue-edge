@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.4.1-87ceb0)
+![Version](https://img.shields.io/badge/version-1.5.1-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | ![星盘](docs/images/layout-astrolabe.png) | ![阵台](docs/images/layout-platform.png) | ![玉简](docs/images/layout-tablet.png) |
 
-以上为实际本地渲染，数字为演示数据。人物支持头部轻动、尾巴摆动与行星环浮动；关闭宠物可恢复简洁浮窗。原有五款配色用于菜单。
+以上为实际本地渲染，数字为演示数据。1.5.1 按 24 项对照重做人物、玉牌、进度与布局，见 [视觉验收记录](design-qa.md)。三档大小整体等比缩放，保留轻柔动效；设置与 Token 估算合并在同一面板，支持安全手动定位输入框。
 
 ## 它能帮你做什么
 

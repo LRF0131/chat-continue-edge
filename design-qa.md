@@ -1,19 +1,52 @@
-# 白璃三主题视觉验收
+# 白璃 1.5.1：24 项对照验收
 
 final result: passed
 
-Scope: local visual/interaction QA only; not authenticated ChatGPT end-to-end acceptance.
+范围：视觉、离线交互和回归验收，不代表登录 ChatGPT 的真实发送验收。
 
-Reference: user supplied refined B (1536×1024) and C/D board (827×523). Compared both references and all three runtime captures together; illustrative headings/black margins excluded conceptually. Runtime viewport 1000×650 at DPR 2; cropped widgets B 700×500, C 600×544, D 540×520. Same idle pose, 68%, 12.8k, 3/8. Source conceptual images are not exact CSS-size specifications; comparison uses widget composition, not literal full-board pixels.
+参考：用户 B 精修设计图，以及 C/D 并排设计图。参考图为概念插画，标题、外围黑边和示例说明不属于浮窗。
+本次将两张参考与 B/C/D 实际截图放在同一查看输入中比较；待机、68%、12.8k、3/8 状态一致。
+浏览器 viewport 1000×650，DPR 2；实际截图裁到浮窗 B 820×652，C/D 660×620。按组件相对比例比较，未把概念图外围尺寸当 CSS 尺寸。
 
-Iteration 1: C missing horizontal capacity bar; C character floated above platform; D transparent image padding narrowed tablet; B round count below dial. Fixed actual DOM progress bar and character baseline, background framing, and centered count. Improved C play-button contrast.
+第一轮发现并修复：B 吊坠流苏超出容器、人物偏小，C 离台面有缝、切换瞬间图表沿用上款形状，D 胶囊压底框、被背景层遮住。
+第二轮发现并修复：新人物状态选择器优先级导致图帧不切换；增加实际背景坐标变化断言，重新检查工作/完成状态。补齐星座与金线星饰，统一宋体/Georgia 数据排版。
+最终复查：三种布局整体及人物颈部、数据文字、白玉控件的局部细节可在 DPR2 截图直接辨认；无剩余 P0/P1/P2。新素材保留设计方向，具体发丝/云纹与概念画并非逐像素相同。
 
-Iteration 2: recaptured and viewed all three against source in one comparison input. Text and controls readable; face, costume, tail and planet ring unobstructed. B detailed gold astrolabe / C tiered pedestal / D vertical amethyst tablet preserved. No remaining P0/P1/P2 findings. P3: smoke accents and elaborate bottom hanging ornaments simplified for compact controls; runtime mascot retains existing approved sprite rather than source drawing pixel copy.
+| 编号 | 对照项 | 本次处理与复核 |
+|---|---|---|
+| 1 | 头颈衔接 | 重制头身同一帧人物；颈部锚点轻动，分界微重叠避免接缝 |
+| 2 | 人物比例 | 完整紧凑坐姿素材，保留服饰、双手与腿部 |
+| 3 | 行星环 | 更平缓的独立环素材；腰部定位并轻浮动 |
+| 4 | 紫玉配色 | Canvas 实时紫色圆头进度，与菜单主题解耦；暖金菜单也验证 |
+| 5 | 氛围装饰 | 独立透明星雾、星座及金弧素材 |
+| 6 | 设置入口 | 统一为细金色图标，贴装饰边缘，悬停/键盘聚焦增强 |
+| 7 | B人物星盘比例 | 星盘254px，角色同一画面等比协调缩放 |
+| 8 | B容量环大小 | 容量环176px，占星盘内区，不再缩成中央小圈 |
+| 9 | B进度质感 | 圆头、淡紫渐变与柔光，按真实百分比绘制 |
+| 10 | B中央层级 | 百分比38px，轮数独立居中15px，避免挤压 |
+| 11 | B今日牌 | 白玉金边云纹牌素材，实时文本 |
+| 12 | B播放吊坠 | 白玉金边吊坠、珠与流苏，真实播放/暂停状态图标 |
+| 13 | B整体连接 | 细金色下弧、星饰与紫雾统一底部 |
+| 14 | C人物居中 | 身体轴线对齐台座165px中线；整体缩放不会漂移 |
+| 15 | C台座比例 | 330×130双层厚台座，人物坐落台面 |
+| 16 | C上层排版 | 宋体/Georgia层级，今日与播放之间竖分隔 |
+| 17 | C播放位置 | 嵌入上层正面三角按钮，去掉外贴圆钮 |
+| 18 | C下层排版 | 124px圆头进度条、独立百分比和轮数 |
+| 19 | D玉简比例 | 104×310画框，修长轮廓，含底部挂饰 |
+| 20 | D人物间距 | 角色与玉简留白，头饰不压边框 |
+| 21 | D今日层级 | 今日/大数字/Token三层，长数字自动缩字号 |
+| 22 | D分区装饰 | 两条金线及中心星饰分隔 |
+| 23 | D轮数 | 独立15px轮数区域，不再挤成小字 |
+| 24 | D播放形状 | 横向白玉胶囊，置于玉简内，金边纹饰 |
 
-Focused inspection: full widget crops at DPR 2 show all ring ticks, labels, progress and controls without needing an additional crop. Active, idle, done and settings snapshots generated. Browser assertions cover all three layouts × small/normal/large on 360px viewport, motion off, background pause, reduced motion. Layout persistence, invalid value fallback, cross-tab synchronization and no loop action verified with jsdom.
+## 合并控制面板
 
-Evidence: docs/images/layout-astrolabe.png, layout-platform.png, layout-tablet.png. Local Edge and Chrome isolated rendering passed. No real chat messages sent.
+设置与 Token 统计共用固定面板、关闭按钮和外部点击收起；切换标签保持草稿与外框尺寸。已通过浏览器交互与截图检查。手动定位调用已有安全接收逻辑，仅绑定当前聊天输入框，不填写、不发送、不放宽双候选保护。
 
-Iteration 3: user identified excessive idle head tilt. Corrected intrinsic pose with +8deg independent head rotation; reduced gentle amplitude to 0.7deg and lively to 1.2deg, greeting to 1.5deg. Re-rendered idle platform and visually checked eye line and neck alignment. Local browser assertions passed.
+## 验证证据
 
-2026-12-03 v1.4.1: corrected head/neck anchor and scale-aware body centering on platform following user feedback. Captured and inspected platform at standard size; local render and all size/viewport assertions passed. Original concept has richer illustration details; this is not a pixel-identical reproduction.
+- docs/images/layout-astrolabe.png、layout-platform.png、layout-tablet.png：最终实际渲染，演示数字。
+- Edge / Chrome 均通过：3布局×3尺寸在360px窗口可见；三状态、头/尾/环动效、关闭动效、后台暂停、系统减少动态效果。
+- 浏览器真实点击：3布局播放/暂停、容量统计、每日统计、点击空白收起、透明区域穿透；无 pageerror。仅本地 mock，不连接真实聊天。
+- 浮窗存储/同步/错误回退、Token 增量/去重/重置、34项续聊隔离回归通过。
+- 权限仍只有 storage / alarms；装饰与图标均本地资源，无新增远程服务。
