@@ -70,7 +70,7 @@
     #pet-body{clip-path:inset(56.5% 0 0 0)}
     #pet-head{clip-path:inset(0 0 42.8% 0);transform-origin:52% 57%;animation:baili-head 12s ease-in-out infinite}
     #pet-tail{width:125.44px;height:105.6px;left:-28px;top:94px;background-size:401.28px 401.28px;background-position:calc(var(--frame-x) * -.32px) -163.2px;transform-origin:80% 75%;animation:baili-tail 8s ease-in-out infinite}
-    #pet-ring{width:164.64px;height:56.7px;left:9px;top:139px;background-size:526.68px 526.68px;background-position:calc(var(--frame-x) * -.42px) -409.5px;transform-origin:center;animation:baili-ring 6s ease-in-out infinite;rotate:5deg}
+    #pet-ring,#pet-ring-back{width:164.64px;height:56.7px;left:9px;top:139px;background-size:526.68px 526.68px;background-position:calc(var(--frame-x) * -.42px) -409.5px;transform-origin:center;animation:baili-ring 6s ease-in-out infinite;rotate:5deg}
     #pet-touch{position:absolute;left:45px;top:61px;width:85px;height:68px;background:none;border:0;border-radius:45%;padding:0;pointer-events:auto;cursor:grab;touch-action:none}
     #pet-badge{position:absolute;right:4px;top:50px;color:#e0c58e;font-size:14px;pointer-events:none}
     #mascot[data-state=working] #pet-head{animation-name:baili-focus}
@@ -166,16 +166,40 @@
     #panel,#stats-panel{position:static;width:100%;min-height:0;flex:1;overflow:auto;padding:0 5px 0 0;scrollbar-width:thin}
     .diagnosis{background:var(--field);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px}
     .diagnosis p{margin:0 0 8px;font-size:12px;color:var(--muted)}.diagnosis button{font-size:12px;padding:5px 8px}
+
+    /* Align live type inside ornamental safe areas at every scene scale. */
+    :host([data-pet=true]) #rounds{font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:24px;line-height:24px}
+    :host([data-pet=true]) #today-short{line-height:24px;font-variant-numeric:tabular-nums}
+    :host([data-pet=true][data-layout=astrolabe]) #rounds{top:139px}
+    :host([data-pet=true][data-layout=platform]) #capacity{top:272px}
+    :host([data-pet=true][data-layout=platform]) #capacity span{top:-6px;height:24px;line-height:24px;display:flex;align-items:center;justify-content:center;width:40px}
+    :host([data-pet=true][data-layout=platform]) #rounds{top:265px;height:24px;line-height:24px;left:223px;width:66px}
+    :host([data-pet=true][data-layout=platform]) #settings{top:269px}
+    :host([data-pet=true][data-layout=tablet]) .status{top:110px;height:65px}
+    :host([data-pet=true][data-layout=tablet]) #today-stack{gap:2px;line-height:16px}
+    :host([data-pet=true][data-layout=tablet]) #today-number{line-height:30px}
+    :host([data-pet=true][data-layout=tablet]) .divider.second{top:179px}
+    :host([data-pet=true][data-layout=tablet]) #rounds{top:185px;height:22px;line-height:22px}
+    :host([data-pet=true][data-layout=tablet]) #play{top:212px}
+    :host([data-pet=true][data-layout=tablet]) #settings{top:214px}
+
+    :host([data-pet=true]) #capacity #capacity-value,:host([data-pet=true]) #rounds,:host([data-pet=true]) #today-short,:host([data-pet=true]) #today-number{font-family:'Segoe UI','Microsoft YaHei',Arial,sans-serif!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:0;font-style:normal}
+    :host([data-pet=true]) #capacity #capacity-value{font-weight:500}
+    :host([data-pet=true]) #today-number{font-weight:600}
+    .size-control{display:flex;align-items:center;gap:10px}.size-control input[type=range]{flex:1;min-width:0;padding:0;accent-color:var(--accent);cursor:pointer}.size-control button{padding:5px 9px;font-size:12px}#pet-size-value{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+
+    #pet-ring-back{clip-path:polygon(0 0,100% 0,100% 38%,0 60%)}
+    #pet-ring{clip-path:polygon(0 60%,100% 38%,100% 100%,0 100%)}
   </style>
   <section class="panel" id="console" hidden aria-label="自动续聊控制面板">
-    <header><h3>自动续聊 <small>1.5.1</small></h3><button id="close-console" class="close" aria-label="关闭面板">×</button></header>
+    <header><h3>自动续聊 <small>1.5.2</small></h3><button id="close-console" class="close" aria-label="关闭面板">×</button></header>
     <nav class="console-tabs" role="tablist" aria-label="控制面板"><button id="console-settings" role="tab" aria-controls="panel" aria-selected="true">续聊设置</button><button id="console-tokens" role="tab" aria-controls="stats-panel" aria-selected="false">Token 估算</button></nav>
     <section id="panel" hidden role="tabpanel" aria-labelledby="console-settings">
     <div class="diagnosis"><p id="composer-status">输入框状态待检查</p><div class="toolbar"><button id="pick-input">手动定位输入框</button><button id="inspect-input">重新检查</button></div></div>
     <div id="message"></div>
     <label for="layout">白璃仪表盘</label><select id="layout"><option value="astrolabe">B · 星盘罗仪</option><option value="platform">C · 白玉阵台</option><option value="tablet">D · 悬浮玉简</option></select><label for="theme">菜单配色</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
     <label class="inline-check"><input type="checkbox" id="show-pet" checked>白璃宠物浮窗</label>
-    <label for="pet-size">浮窗大小</label><select id="pet-size"><option value="small">小巧</option><option value="normal">标准</option><option value="large">稍大</option></select>
+    <label for="pet-size">浮窗大小 <output id="pet-size-value" for="pet-size">100%</output></label><div class="size-control"><input id="pet-size" type="range" min="40" max="150" step="1" value="100" aria-label="浮窗大小百分比"><button id="reset-size" type="button">100%</button></div><p class="hint">拖动即时预览，松开自动保存；40%–150%。</p>
     <label for="pet-motion">白璃动效</label><select id="pet-motion"><option value="gentle">轻柔</option><option value="lively">活泼</option><option value="off">关闭</option></select>
     <p class="hint">轻触白璃轻动回应，拖动脸部或数据条移动。后台暂停装饰动画，续聊不受影响。关闭宠物可恢复简洁浮窗。</p>
     <label for="text">每次发送的文字</label><textarea id="text" maxlength="100000">继续</textarea>
@@ -199,7 +223,7 @@
     <details><summary class="muted">统计方法与范围</summary><p class="hint">启发式估算：ASCII 每字符 0.25，汉字/日文/韩文每字符 1.5，其他字符每字符 2，向上取整。未使用模型分词器。隐藏推理、工具调用、图片音频及重复上下文未计入。相同消息按最高已观察长度记录；编辑缩短不回退，重新生成仅识别到新消息标识时另计。容量是历次观察文本累计，可能包含旧分支，不等于当前请求上下文。离线、休眠和未打开页面的活动无法补算。</p></details>
   </section>
   </section>
-  <div id="scene"><div class="constellation" aria-hidden="true"></div><div class="base-orbit" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div><div id="mascot" data-state="idle" aria-hidden="false"><div id="pet-tail" class="part"></div><div id="pet-body" class="part"></div><div id="pet-head" class="part"></div><div id="pet-ring" class="part"></div><button id="pet-touch" aria-label="轻触白璃，拖动可移动浮窗" title="白璃 · 点击轻动，拖动移动"></button><span id="pet-badge"></span></div>
+  <div id="scene"><div class="constellation" aria-hidden="true"></div><div class="base-orbit" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div><div id="mascot" data-state="idle" aria-hidden="false"><div id="pet-tail" class="part"></div><div id="pet-ring-back" class="part"></div><div id="pet-body" class="part"></div><div id="pet-head" class="part"></div><div id="pet-ring" class="part"></div><button id="pet-touch" aria-label="轻触白璃，拖动可移动浮窗" title="白璃 · 点击轻动，拖动移动"></button><span id="pet-badge"></span></div>
   <div class="dock"><div class="ornament" aria-hidden="true"></div><button id="capacity" aria-label="查看对话容量估算"><canvas id="capacity-chart" aria-hidden="true"></canvas><span id="capacity-value">—</span></button><button class="status" id="stats-toggle" title="点击查看用量；拖动可贴边"><span id="today-short" aria-hidden="true"></span><span id="today-stack" aria-hidden="true"><span>今日</span><strong id="today-number"></strong><small>Token</small></span><div id="today">今日 ≈0</div><span id="label">已完成 0/5</span></button><span id="rounds" aria-hidden="true"></span><span class="divider first" aria-hidden="true"></span><span class="divider second" aria-hidden="true"></span><button id="play" aria-label="开始自动续聊" title="点击开始；拖动可移动">▶</button><button id="settings" aria-label="自动续聊设置" title="设置">⚙</button><div id="notice" hidden></div></div></div>`;
   document.documentElement.append(host);
   const $ = id => root.getElementById(id);
@@ -209,7 +233,8 @@
   let petPrefs={show:true,motion:'gentle',size:'normal'},greetTimer;
   const atlas=chrome.runtime?.getURL?chrome.runtime.getURL('assets/baili/atlas.png'):'assets/baili/atlas.png';
   host.style.setProperty('--baili-atlas',`url("${atlas}")`);
-  function applyPet(value){petPrefs={size:['small','normal','large'].includes(value?.size)?value.size:'normal',show:value?.show!==false,motion:['gentle','lively','off'].includes(value?.motion)?value.motion:'gentle'};host.style.setProperty('--pet-scale',String({small:.85,normal:1,large:1.15}[petPrefs.size]));$('pet-size').value=petPrefs.size;host.dataset.pet=String(petPrefs.show);host.dataset.motion=petPrefs.motion;$('show-pet').checked=petPrefs.show;$('pet-motion').value=petPrefs.motion;}
+  function applyPet(value){const legacy={small:85,normal:100,large:115}[value?.size]||100,scale=Number.isFinite(value?.scale)?Math.max(40,Math.min(150,Math.round(value.scale))):legacy;petPrefs={scale,show:value?.show!==false,motion:['gentle','lively','off'].includes(value?.motion)?value.motion:'gentle'};host.style.setProperty('--pet-scale',String(scale/100));$('pet-size').value=String(scale);$('pet-size-value').textContent=scale+'%';$('pet-size').setAttribute('aria-valuetext',scale+'%');host.dataset.pet=String(petPrefs.show);host.dataset.motion=petPrefs.motion;$('show-pet').checked=petPrefs.show;$('pet-motion').value=petPrefs.motion;}
+
   applyPet(petPrefs);
   const visualAssets={'character-v2':'baili/character-v2.png','jade-ui':'baili/jade-ui.png','star-details':'baili/star-details.png','base-orbit':'baili/base-orbit.png','icon-play':'icons/player-play-filled.svg','icon-pause':'icons/player-pause-filled.svg','icon-check':'icons/check.svg','icon-alert':'icons/alert-circle.svg','icon-settings':'icons/settings.svg'};
   for(const [key,file] of Object.entries(visualAssets)){const path='assets/'+file;host.style.setProperty('--'+key,`url("${chrome.runtime?.getURL?chrome.runtime.getURL(path):path}")`);}
@@ -221,8 +246,10 @@
 
   function visibility(){host.dataset.background=String(document.hidden);}
   document.addEventListener('visibilitychange',visibility);visibility();
-  async function savePet(){const old={...petPrefs},next={show:$('show-pet').checked,motion:$('pet-motion').value,size:$('pet-size').value};applyPet(next);place();try{await chrome.storage.local.set({chatContinuePet:next});}catch(e){applyPet(old);fail(e);}}
+  async function savePet(){const old={...petPrefs},next={show:$('show-pet').checked,motion:$('pet-motion').value,scale:Number($('pet-size').value)};applyPet(next);place();try{await chrome.storage.local.set({chatContinuePet:next});}catch(e){applyPet(old);fail(e);}}
   $('show-pet').onchange=savePet;$('pet-motion').onchange=savePet;$('pet-size').onchange=savePet;
+  $('pet-size').oninput=()=>{applyPet({...petPrefs,scale:Number($('pet-size').value)});place();};
+  $('reset-size').onclick=()=>{$('pet-size').value='100';savePet();};
   $('pet-touch').onclick=()=>{if(suppressClick){suppressClick=false;return;}clearTimeout(greetTimer);$('mascot').dataset.greet='true';greetTimer=setTimeout(()=>{$('mascot').dataset.greet='false';},1250);};
   const themes=['gold','ice','lavender','mint','silver'];
   function applyTheme(value){const theme=themes.includes(value)?value:'gold';host.dataset.theme=theme;$('theme').value=theme;}
@@ -234,7 +261,7 @@
   const clamp=(n,min,max)=>Math.max(min,Math.min(Math.max(min,max),n));
   function place(){
     const sceneWidth=host.dataset.layout==='platform'?330:host.dataset.layout==='tablet'?330:410;
-    const uiScale=Math.min({small:.85,normal:1,large:1.15}[petPrefs.size],Math.max(.35,(innerWidth-16)/sceneWidth));
+    const uiScale=Math.min(petPrefs.scale/100,Math.max(.35,(innerWidth-16)/sceneWidth));
     host.style.setProperty('--ui-scale',String(uiScale));
     if(moving)return;
     host.dataset.edge=position.edge;host.style.bottom='auto';

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "自动续聊 · ChatGPT",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "在明确启用的ChatGPT标签页自动续聊，支持轮次编排、文本核对和异常暂停。",
   "minimum_chrome_version": "120",
   "permissions": [

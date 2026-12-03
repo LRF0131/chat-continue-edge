@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.5.1-87ceb0)
+![Version](https://img.shields.io/badge/version-1.5.2-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 
@@ -26,7 +26,7 @@
 |---|---|---|
 | ![星盘](docs/images/layout-astrolabe.png) | ![阵台](docs/images/layout-platform.png) | ![玉简](docs/images/layout-tablet.png) |
 
-以上为实际本地渲染，数字为演示数据。1.5.1 按 24 项对照重做人物、玉牌、进度与布局，见 [视觉验收记录](design-qa.md)。三档大小整体等比缩放，保留轻柔动效；设置与 Token 估算合并在同一面板，支持安全手动定位输入框。
+以上为实际本地渲染，数字为演示数据。1.5.1 按 24 项对照重做人物、玉牌、进度与布局，见 [视觉验收记录](design-qa.md)。40%–150% 滑杆整体等比缩放，默认 100%，保留轻柔动效；设置与 Token 估算合并在同一面板，支持安全手动定位输入框。
 
 ## 它能帮你做什么
 
@@ -51,7 +51,7 @@
 - 容量圆环收在数据牌右侧，白璃服饰和行星环无遮挡；窄窗口数据牌排列在宠物下方。
 - 头部轻微歪动，完成时点头；轻触脸部可歪头回应。
 - 尾巴轻摇，行星环缓慢浮动；文字和按钮保持稳定。
-- 齿轮设置支持宠物开关、三档大小和关闭/轻柔/活泼动效。
+- 齿轮设置支持宠物开关、40%–150% 大小滑杆和关闭/轻柔/活泼动效。
 - 页面在后台时暂停装饰动画；系统偏好减少动态效果时关闭动画。续聊逻辑独立运行。
 - 可从脸部或数据条拖动；透明区域不拦截网页，仅脸部交互区和实际按钮接收鼠标。
 - 不安装、不修改或连接 DSH 白璃。新增图片资源只向 chatgpt.com 页面开放，无新权限。
