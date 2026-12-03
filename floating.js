@@ -192,11 +192,11 @@
     #pet-ring{clip-path:polygon(0 60%,100% 38%,100% 100%,0 100%)}
   </style>
   <section class="panel" id="console" hidden aria-label="自动续聊控制面板">
-    <header><h3>自动续聊 <small>1.6.0</small></h3><button id="close-console" class="close" aria-label="关闭面板">×</button></header>
+    <header><h3>自动续聊 <small>1.6.1</small></h3><button id="close-console" class="close" aria-label="关闭面板">×</button></header>
     <nav class="console-tabs" role="tablist" aria-label="控制面板"><button id="console-settings" role="tab" aria-controls="panel" aria-selected="true">续聊设置</button><button id="console-tokens" role="tab" aria-controls="stats-panel" aria-selected="false">Token 估算</button></nav>
     <section id="panel" hidden role="tabpanel" aria-labelledby="console-settings">
     <div class="diagnosis"><p id="composer-status">输入框状态待检查</p><div class="toolbar"><button id="pick-input">手动定位输入框</button><button id="inspect-input">重新检查</button></div></div>
-    <div id="message"></div><label class="inline-check"><input id="notify-enabled" type="checkbox" checked>回复完成时桌面通知（无需开启循环）</label><div class="toolbar"><button id="test-notification">发送测试通知</button></div><p id="notify-result" class="hint">监听已打开的聊天页；通知不包含聊天正文。</p>
+    <div id="message"></div><label class="inline-check"><input id="notify-enabled" type="checkbox" checked>当前对话运行结束时通知（无需开启循环）</label><div class="toolbar"><button id="test-notification">发送测试通知</button></div><p id="notify-result" class="hint">等待停止按钮消失、运行标记结束、输入框恢复可用并稳定 4 秒后通知。</p>
     <label for="layout">白璃仪表盘</label><select id="layout"><option value="astrolabe">B · 星盘罗仪</option><option value="platform">C · 白玉阵台</option><option value="tablet">D · 悬浮玉简</option></select><label for="theme">菜单配色</label><select id="theme" aria-label="浮窗主题"><option value="gold">暖炭金</option><option value="ice">深灰冰蓝</option><option value="lavender">烟紫灰</option><option value="mint">墨绿薄荷</option><option value="silver">极简银白</option></select><p class="hint">选择后立即生效并自动保存，已打开的聊天页同步切换。</p>
     <label class="inline-check"><input type="checkbox" id="show-pet" checked>白璃宠物浮窗</label>
     <label for="pet-size">浮窗大小 <output id="pet-size-value" for="pet-size">100%</output></label><div class="size-control"><input id="pet-size" type="range" min="40" max="150" step="1" value="100" aria-label="浮窗大小百分比"><button id="reset-size" type="button">100%</button></div><p class="hint">拖动即时预览，松开自动保存；40%–150%。</p>

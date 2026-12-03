@@ -21,7 +21,7 @@
     const id=PREFIX+sender.tab.id;
     links[id]={tabId:sender.tab.id,event:dedupe,at:Date.now()};
     for(const [key,v] of Object.entries(links))if(Date.now()-v.at>86400000)delete links[key];
-    await chrome.notifications.create(id,{type:'basic',iconUrl:chrome.runtime.getURL('assets/baili/astrolabe.png'),title:'当前对话已完成',message:m.action==='test'?'这是一条测试通知。点击返回对应聊天页。':'本次回复已生成结束，点击返回对应聊天页。',priority:0});
+    await chrome.notifications.create(id,{type:'basic',iconUrl:chrome.runtime.getURL('assets/baili/astrolabe.png'),title:'当前对话已完成',message:m.action==='test'?'这是一条测试通知。点击返回对应聊天页。':'当前对话已停止运行，正在等待你的输入。点击返回聊天页。',priority:0});
     await chrome.storage.session.set({[KEY]:links});return {ok:true};
   }
   chrome.runtime.onMessage.addListener((m,sender,reply)=>{
