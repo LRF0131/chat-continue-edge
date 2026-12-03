@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "自动续聊 · ChatGPT",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "description": "在明确启用的ChatGPT标签页自动续聊，支持轮次编排、文本核对和异常暂停。",
   "minimum_chrome_version": "120",
   "permissions": [
     "storage",
-    "alarms"
+    "alarms",
+    "notifications"
   ],
   "background": {
     "service_worker": "background.js"
@@ -25,6 +26,7 @@
         "content.js",
         "token-core.js",
         "token-collector.js",
+        "notification-content.js",
         "floating.js"
       ],
       "run_at": "document_idle"

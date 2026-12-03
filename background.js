@@ -1,5 +1,5 @@
 'use strict';
-if(typeof importScripts==='function')importScripts('token-core.js','token-worker.js');
+if(typeof importScripts==='function')importScripts('token-core.js','token-worker.js','notification-worker.js');
 // A per-tab alarm supplements throttled background-page timers. Does not keep
 // discarded tabs alive, reopen pages or resume stopped runs.
 const PREFIX='chat-continue:';

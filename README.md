@@ -6,7 +6,7 @@
 
 [下载最新版](https://github.com/LRF0131/chat-continue-edge/releases/latest) · [安装步骤](#三分钟开始使用) · [反馈问题](https://github.com/LRF0131/chat-continue-edge/issues)
 
-![Version](https://img.shields.io/badge/version-1.5.2-87ceb0)
+![Version](https://img.shields.io/badge/version-1.6.0-87ceb0)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-91c8ef)
 ![License](https://img.shields.io/badge/license-MIT-c8ad79)
 
@@ -32,6 +32,7 @@
 
 | 功能 | 如何使用 |
 |---|---|
+| 桌面通知 | 不开启循环也可监听回复结束，提示“当前对话已完成”；点击回到聊天页。需允许浏览器通知，支持独立开关与测试通知 |
 | 自动续聊 | 默认“继续”，回复结束后等 3 秒，共发送 5 次；点击播放开始，点击暂停停下 |
 | 自定义流程 | 修改默认文字、等待时间和轮数；高级设置支持指定某一轮的文字和等待时间 |
 | 长文本指令 | 每段最多 100,000 字符；网页自身仍可能限制可发送长度 |
